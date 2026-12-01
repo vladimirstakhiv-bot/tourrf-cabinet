@@ -73,6 +73,9 @@ h3{font-size:17px;letter-spacing:-.02em;line-height:1.2}
 .side__brand{display:flex;align-items:center;gap:10px;padding:4px 8px 8px}
 .brand__mark{width:38px;height:38px;border-radius:13px;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
 .brand__mark svg{width:20px;height:20px}
+.brand__mark--t{background:none;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(12,19,29,.08)}
+.brand__mark--t svg{width:100%;height:100%;display:block}
+.auth__aside .brand__mark--t{background:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .brand b{display:block;font-family:var(--head);font-size:15px;letter-spacing:-.02em;line-height:1.1}
 .brand span{display:block;font-size:11.5px;color:var(--ink2)}
 .side__nav{display:grid;gap:3px}
@@ -388,6 +391,7 @@ const STAGES = {
   employed:{label:'В команде', short:'Работа', employee:'Вводный инструктаж'}
 };
 const SUBS = {considering:{label:'Рассматривает', pill:'grey'}, accepted:{label:'Принял', pill:'green'}, declined:{label:'Отказ', pill:'red'}};
+const DEMO_IDS=['c4','c1','c2','c6','c5'];
 
 function makeCandidate(r){
   const income=r[12], after=r[13];
@@ -449,7 +453,7 @@ function attention(){
 function loginView(){
   return `<div class="auth">
     <aside class="auth__aside">
-      <div><a class="brand" href="#"><span class="brand__mark">${ic('send')}</span>
+      <div><a class="brand" href="#"><span class="brand__mark brand__mark--t"><svg viewBox="0 0 170.08 170.08" aria-hidden="true"><rect fill="#ffffff" x=".17" y="-.13" width="170.08" height="170.08" rx="52.37" ry="52.37"/><polygon fill="#183a68" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
         <span><b>Туризм.РФ</b><span>Кабинет HR</span></span></a></div>
       <div class="auth__promo">
         <p class="eyebrow">Вход для HR</p>
@@ -492,7 +496,7 @@ const NAV=[
 function sidebar(){
   return `<aside class="side">
     <a class="side__brand brand" href="#">
-      <span class="brand__mark">${ic('send')}</span>
+      <span class="brand__mark brand__mark--t"><svg viewBox="0 0 170.08 170.08" aria-hidden="true"><rect fill="#ffffff" x=".17" y="-.13" width="170.08" height="170.08" rx="52.37" ry="52.37"/><polygon fill="#183a68" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
       <span class="brand__copy"><b>Туризм.РФ</b><span>Кабинет HR</span></span>
     </a>
     <nav class="side__nav" aria-label="Разделы">
