@@ -38,8 +38,8 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand__mark{width:38px;height:38px;border-radius:13px;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
 .brand__mark svg{width:20px;height:20px}
-.brand__mark--t{background:none;color:#183a68;border-radius:0}
-.brand__mark--t svg{width:34px;height:34px}
+.brand__mark--t{background:none;border-radius:12px;overflow:hidden;width:38px;height:38px;box-shadow:0 0 0 1px rgba(12,19,29,.08)}
+.brand__mark--t svg{width:100%;height:100%;display:block}
 .brand b{display:block;font-family:var(--head);font-size:15px;letter-spacing:-.02em;line-height:1.1}
 .brand span{display:block;font-size:11.5px;color:var(--ink2)}
 .seg{display:flex;padding:4px;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px}
@@ -55,12 +55,13 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
 @media (max-width:760px){
   .demo__menu{left:0;right:auto;min-width:0;width:min(300px,calc(100vw - 32px))}
 }
-.wrap{max-width:1220px;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(16px,3vw,24px) 132px}
+.wrap{--gutter:clamp(16px,3vw,24px);max-width:1220px;margin:0 auto;padding:clamp(18px,3vw,34px) var(--gutter) 132px}
 .foot{max-width:1220px;margin:0 auto;padding:8px 24px 40px;color:var(--ink3);font-size:12px}
 
 /* ---------- progress ---------- */
-.steps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding-bottom:2px}
+.steps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter,20px) * -1) 22px;padding:0 var(--gutter,20px) 2px}
 .steps::-webkit-scrollbar{display:none}
+@media (max-width:760px){.steps{padding-right:78vw}}
 .steps__i{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink3);font-size:12.5px;font-weight:600;white-space:nowrap}
 .steps__i b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line2);color:var(--ink2);font-size:11px}
 .steps__i[data-state="done"]{color:var(--ink2)}
@@ -276,6 +277,13 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
   .hero__cta{flex-wrap:wrap}
   .hero__cta .btn{flex:1 1 100%;justify-content:center}
 }
+/* мобильные кнопки решения */
+@media (max-width:620px){
+  #decision .actions{display:grid;gap:8px}
+  #decision .actions .btn{width:100%}
+  #decision .actions .btn--ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18);color:#fff}
+  #decision .actions [data-act="decline"]{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important;color:#fff!important}
+}
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -440,7 +448,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal(); S.dra
 function topbar(){
   const c=emp();
   return `<header class="topbar"><div class="topbar__in">
-    <a class="brand" href="#" data-act="home"><span class="brand__mark brand__mark--t"><svg viewBox="52.21 52.84 66 64.14" aria-hidden="true"><polygon fill="currentColor" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
+    <a class="brand" href="#" data-act="home"><span class="brand__mark brand__mark--t"><svg viewBox="0 0 170.08 170.08" aria-hidden="true"><rect fill="#ffffff" x=".17" y="-.13" width="170.08" height="170.08" rx="52.37" ry="52.37"/><polygon fill="#183a68" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
       <span><b>Туризм.РФ</b><span>Кабинет сотрудника</span></span></a>
     <button class="btn btn--ghost btn--sm" type="button" data-act="logout">Выйти</button>
     <div class="demo">
@@ -800,7 +808,6 @@ function viewCourse(c){
         <div class="hero__meta"><span class="chip chip--blue">9 разделов · 25 минут</span></div>
         <div class="hero__cta">
           <a class="btn btn--primary" href="course.html" target="_blank" rel="noopener">${ic('arrow')}Открыть вводный курс</a>
-          <a class="btn btn--ghost" href="course.html#values" target="_blank" rel="noopener">С раздела «Ценности»</a>
         </div>
         <p class="tiny" style="margin-top:12px">Курс откроется в новой вкладке. Прогресс сохраняется в браузере.</p>
       </article>
@@ -851,6 +858,16 @@ function viewDeclined(c){
   </div></div>`;
 }
 
+function alignSteps(){
+  const nav=document.querySelector('.steps');
+  if(!nav||nav.scrollWidth<=nav.clientWidth+2) return;
+  const cur=nav.querySelector('[data-state="now"]')||nav.querySelector('.steps__i');
+  if(!cur) return;
+  const pad=parseFloat(getComputedStyle(nav).paddingLeft)||0;
+  const nr=nav.getBoundingClientRect(), cr=cur.getBoundingClientRect();
+  const delta=Math.round(cr.left-nr.left-pad);
+  if(Math.abs(delta)>1) nav.scrollLeft+=delta;
+}
 function render(){
   const app=document.getElementById('app');
   const c=emp();
@@ -861,6 +878,8 @@ function render(){
   else if(c.stage==='onboarding') body=viewOnboarding(c);
   else body=viewCourse(c);
   app.innerHTML=topbar()+body;
+  alignSteps();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(alignSteps);
   if(S.pendingAnchor){const el=document.getElementById(S.pendingAnchor); if(el) el.scrollIntoView({block:'start'}); S.pendingAnchor=null;}
 }
 
@@ -949,7 +968,7 @@ function loginView(){
   const d=S.cands.find(x=>x.id==='c1')||emp();
   return `<div class="auth">
     <aside class="auth__aside">
-      <div><a class="brand" href="#"><span class="brand__mark brand__mark--t"><svg viewBox="52.21 52.84 66 64.14" aria-hidden="true"><polygon fill="currentColor" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
+      <div><a class="brand" href="#"><span class="brand__mark brand__mark--t"><svg viewBox="0 0 170.08 170.08" aria-hidden="true"><rect fill="#ffffff" x=".17" y="-.13" width="170.08" height="170.08" rx="52.37" ry="52.37"/><polygon fill="#183a68" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
         <span><b>Туризм.РФ</b><span>Кабинет сотрудника</span></span></a></div>
       <div class="auth__promo">
         <p class="eyebrow">Личный кабинет сотрудника</p>
