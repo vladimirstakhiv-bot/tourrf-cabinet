@@ -50,6 +50,9 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
 .demo__menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;border-radius:14px;padding:9px 10px;text-align:left;cursor:pointer;font-size:13.5px}
 .demo__menu button:hover{background:var(--line2)}
 .demo__menu small{display:block;color:var(--ink3);font-size:11.5px}
+@media (max-width:760px){
+  .demo__menu{left:0;right:auto;min-width:0;width:min(300px,calc(100vw - 32px))}
+}
 .wrap{max-width:1220px;margin:0 auto;padding:clamp(18px,3vw,34px) clamp(16px,3vw,24px) 132px}
 .foot{max-width:1220px;margin:0 auto;padding:8px 24px 40px;color:var(--ink3);font-size:12px}
 
