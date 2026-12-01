@@ -38,6 +38,8 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand__mark{width:38px;height:38px;border-radius:13px;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex:none}
 .brand__mark svg{width:20px;height:20px}
+.brand__mark--t{background:none;color:#183a68;border-radius:0}
+.brand__mark--t svg{width:34px;height:34px}
 .brand b{display:block;font-family:var(--head);font-size:15px;letter-spacing:-.02em;line-height:1.1}
 .brand span{display:block;font-size:11.5px;color:var(--ink2)}
 .seg{display:flex;padding:4px;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px}
@@ -438,7 +440,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal(); S.dra
 function topbar(){
   const c=emp();
   return `<header class="topbar"><div class="topbar__in">
-    <a class="brand" href="#" data-act="home"><span class="brand__mark">${ic('send')}</span>
+    <a class="brand" href="#" data-act="home"><span class="brand__mark brand__mark--t"><svg viewBox="52.21 52.84 66 64.14" aria-hidden="true"><polygon fill="currentColor" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
       <span><b>Туризм.РФ</b><span>Кабинет сотрудника</span></span></a>
     <button class="btn btn--ghost btn--sm" type="button" data-act="logout">Выйти</button>
     <div class="demo">
@@ -947,7 +949,7 @@ function loginView(){
   const d=S.cands.find(x=>x.id==='c1')||emp();
   return `<div class="auth">
     <aside class="auth__aside">
-      <div><a class="brand" href="#"><span class="brand__mark">${ic('send')}</span>
+      <div><a class="brand" href="#"><span class="brand__mark brand__mark--t"><svg viewBox="52.21 52.84 66 64.14" aria-hidden="true"><polygon fill="currentColor" points="107.28 52.84 52.21 52.84 52.21 67.77 71.24 67.77 71.24 116.98 88.25 116.98 88.25 67.77 107.28 67.77 107.28 52.84"/><circle fill="#e40428" cx="107.28" cy="106.04" r="10.93"/></svg></span>
         <span><b>Туризм.РФ</b><span>Кабинет сотрудника</span></span></a></div>
       <div class="auth__promo">
         <p class="eyebrow">Личный кабинет сотрудника</p>
