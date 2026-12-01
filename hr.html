@@ -268,6 +268,22 @@ h3{font-size:17px;letter-spacing:-.02em;line-height:1.2}
 .auth__hint a,.auth__alt a{color:var(--blue-ink);font-weight:600}
 .auth__alt{margin-top:16px;font-size:13px;color:var(--ink2)}
 
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;background:rgba(12,19,29,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal__backdrop{position:absolute;inset:0}
+.modal__card{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:var(--r-lg);padding:clamp(18px,2.6vw,28px);display:grid;gap:16px;box-shadow:0 30px 80px -40px rgba(12,19,29,.5)}
+.modal__head{display:flex;align-items:flex-start;gap:12px}
+.modal__head h2{font-size:clamp(21px,2.2vw,26px);margin:6px 0 4px}
+.modal__head .x{margin-left:auto;border:0;background:var(--line2);border-radius:12px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--ink2);flex:none}
+.modal__head .x svg{width:16px;height:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .wide{grid-column:1/-1}
+.modal__foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding-top:4px}
+@media (max-width:640px){
+  .modal{padding:10px;align-items:end}
+  .modal__card{border-radius:26px;max-height:94vh}
+  .grid2{grid-template-columns:1fr}
+}
 /* ---------- responsive ---------- */
 @media (max-width:1260px){
   .grid--kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -405,6 +421,10 @@ const orderIdx=st=>ORDER.indexOf(st);
 const reached=st=>S.cands.filter(c=>orderIdx(c.stage)>=orderIdx(st)).length;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const dleft=iso=>Math.round((new Date(iso+'T12:00:00')-new Date(TODAY+'T12:00:00'))/864e5);
+const plusDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+const translit=str=>str.toLowerCase().split('').map(ch=>TR[ch]!==undefined?TR[ch]:ch).join('');
+const rnd=n=>Array.from({length:n},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 const dayWord=n=>{const a=Math.abs(n)%100,b=a%10; if(a>10&&a<20)return 'дней'; if(b===1)return 'день'; if(b>=2&&b<=4)return 'дня'; return 'дней';};
 const stageChip=st=>({interview:'chip--blue',offer:'chip--lime',onboarding:'chip--violet',employed:'chip--green'}[st]);
 const subChip=sub=>({considering:'chip--amber',accepted:'chip--green',declined:'chip--red'}[sub]);
@@ -832,9 +852,51 @@ function drawer(){
   </div>`;
 }
 
+let addOpen=false;
+
+function addForm(){
+  const depts=[...new Set(S.cands.map(c=>c.dept))].sort();
+  return `<div class="modal">
+    <div class="modal__backdrop" data-add-close></div>
+    <form class="modal__card" data-add-form>
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Новый кандидат</p>
+          <h2>Создать карточку</h2>
+          <p class="small muted">Обязательны только ФИО и должность — остальное можно дополнить позже.</p>
+        </div>
+        <button class="x" type="button" data-add-close aria-label="Закрыть">${ic('close')}</button>
+      </div>
+      <div class="grid2">
+        <div class="field wide"><label>ФИО *</label><input name="fio" placeholder="Иванов Иван Иванович" autocomplete="off"></div>
+        <div class="field"><label>Должность *</label><input name="position" placeholder="Менеджер проектов"></div>
+        <div class="field"><label>Департамент</label><select name="dept">${depts.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div>
+        <div class="field"><label>Руководитель</label><input name="manager" placeholder="Фамилия Имя Отчество"></div>
+        <div class="field"><label>Этап</label><select name="stage">
+          <option value="interview">Собеседование</option>
+          <option value="offer">Оффер</option>
+          <option value="onboarding">Оформление</option>
+          <option value="employed">В команде</option>
+        </select></div>
+        <div class="field"><label>Дата события</label><input type="date" name="date" value="${TODAY}"></div>
+        <div class="field"><label>Дата выхода</label><input type="date" name="start" value="${plusDays(TODAY,7)}"></div>
+        <div class="field"><label>Телефон</label><input name="phone" placeholder="+7 (___) ___-__-__"></div>
+        <div class="field"><label>Почта</label><input type="email" name="email" placeholder="name@tourrf.ru"></div>
+        <div class="field"><label>Telegram</label><input name="tg" placeholder="@nickname"></div>
+        <div class="field"><label>Доход, ₽</label><input type="number" name="income" value="120000" min="0" step="1000"></div>
+        <div class="field wide"><label>Комментарий</label><input name="comment" placeholder="Например: рекомендован руководителем"></div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-add-close>Отмена</button>
+        <button type="submit" class="btn btn--primary">Создать карточку</button>
+      </div>
+    </form>
+  </div>`;
+}
+
 function shell(){
   const view={overview:viewOverview,candidates:viewCandidates,offers:viewOffers,onboarding:viewOnboarding,analytics:viewAnalytics,method:viewMethod}[S.nav]||viewOverview;
-  return `<div class="shell">${sidebar()}<main class="main">${header()}${view()}</main></div>${S.drawer?drawer():''}`;
+  return `<div class="shell">${sidebar()}<main class="main">${header()}${view()}</main></div>${S.drawer?drawer():''}${addOpen?addForm():''}`;
 }
 
 function render(){
@@ -858,6 +920,8 @@ function filterRows(){
 
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-stop]')&&!e.target.closest('[data-close]')&&!e.target.closest('[data-act]')) return;
+  if(e.target.closest('[data-add-close]')){addOpen=false; render(); return;}
+  if(e.target.closest('.modal')) return;
   const nav=e.target.closest('[data-nav]');
   if(nav){S.nav=nav.dataset.nav;S.drawer=null;save();render();window.scrollTo({top:0});return;}
   const st=e.target.closest('[data-filter-stage]');
@@ -872,7 +936,7 @@ document.addEventListener('click',e=>{
   const a=act.dataset.act, id=act.dataset.id, c=id?cand(id):null;
   switch(a){
     case 'logout': sessionStorage.removeItem(AUTH); S.drawer=null; save(); render(); break;
-    case 'add': toast('Форма добавления кандидата — в следующей итерации'); break;
+    case 'add': addOpen=true; render(); {const el=document.querySelector('[data-add-form] input[name=fio]'); if(el) el.focus();} break;
     case 'remind': if(c){c.history.unshift({d:TODAY,t:'Напоминание отправлено кандидату'}); save(); toast('Напоминание отправлено на '+c.email); render();} break;
     case 'extend': if(c){
       const dt=new Date(c.offer.deadline+'T12:00:00'); dt.setDate(dt.getDate()+3);
@@ -906,6 +970,31 @@ document.addEventListener('click',e=>{
 });
 
 document.addEventListener('submit',e=>{
+  const af=e.target.closest('[data-add-form]');
+  if(af){
+    e.preventDefault();
+    const v=n=>{const el=af.querySelector('[name="'+n+'"]'); return el?el.value.trim():'';};
+    const fio=v('fio'), position=v('position');
+    if(fio.split(/\s+/).filter(Boolean).length<2||!position){toast('Укажите ФИО и должность');return;}
+    const parts=fio.split(/\s+/).filter(Boolean);
+    const login=translit(parts[0])+'.'+translit(parts[1].charAt(0));
+    const password='Trz-'+rnd(4)+'-'+rnd(4);
+    const income=Math.max(0,+v('income')||0);
+    const stage=v('stage');
+    const oklad=Math.round(income*.9/100)*100;
+    const c={id:'c'+Date.now(),fio,dept:v('dept')||S.cands[0].dept,position,
+      manager:v('manager')||'Не назначен',stage,
+      sub:stage==='employed'||stage==='onboarding'?'accepted':'considering',
+      date:v('date')||TODAY,phone:v('phone'),email:v('email')||login+'@tourrf.ru',tg:v('tg'),
+      comment:v('comment'),income,incomeAfter:Math.round(income*.87/100)*100,
+      start:v('start')||plusDays(TODAY,7),login,password,docsDone:0,
+      offer:{oklad,ppk:+(income/Math.max(1,oklad)).toFixed(2),format:'Офис, 5/2',contract:'Бессрочный',
+        probation:'3 месяца',dms:'После испытательного срока',vacation:'3 дня',deadline:plusDays(TODAY,5),comment:''},
+      history:[{d:TODAY,t:'Карточка создана'}],declinedAt:null};
+    S.cands.unshift(c); S.drawer=c.id; addOpen=false; S.nav='candidates';
+    save(); render(); toast('Карточка создана — доступы в карточке');
+    return;
+  }
   const f=e.target.closest('[data-login]'); if(!f) return;
   e.preventDefault();
   const l=(f.querySelector('[name=login]').value||'').trim();
