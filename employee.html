@@ -155,6 +155,7 @@ h3{font-size:clamp(17px,2vw,20px);letter-spacing:-.02em;line-height:1.2}
 .step span{font-size:13px;color:var(--ink2)}
 .who{display:flex;gap:12px;align-items:center}
 .ava{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);color:var(--blue-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.ava svg{width:24px;height:24px;flex:none}
 .ava--lime{background:var(--lime);color:var(--ink)}
 .who b{display:block;font-size:14.5px}
 .who small{display:block;color:var(--ink3);font-size:12px}
@@ -372,6 +373,8 @@ const STAGES = {
   employed:{label:'В команде', short:'Работа', employee:'Вводный инструктаж'}
 };
 const SUBS = {considering:{label:'Рассматривает', pill:'grey'}, accepted:{label:'Принял', pill:'green'}, declined:{label:'Отказ', pill:'red'}};
+const DEMO_STAGE={offer:0,onboarding:1,employed:2,interview:3};
+const DEMO_SUB={considering:0,accepted:1,declined:2};
 const MODULES = [
   ['01','Приветствие','2 мин'],['02','Корпорация','4 мин'],['03','Во что мы верим','4 мин'],
   ['04','Чеклист новичка','3 мин'],['05','Трудовой распорядок','3 мин'],['06','Отпуск и отсутствие','2 мин'],
@@ -440,7 +443,7 @@ function topbar(){
     <div class="demo">
       <button type="button" data-act="demo-menu"><i></i>Демо: ${esc(firstName(c.fio))} · ${STAGES[c.stage].short}</button>
       ${S.demoOpen?`<div class="demo__menu">
-        ${S.cands.filter(x=>['c1','c2','c4','c6','c5'].includes(x.id)).map(x=>`
+        ${S.cands.filter(x=>['c1','c2','c4','c6','c5'].includes(x.id)).sort((a,b)=>(DEMO_STAGE[a.stage]-DEMO_STAGE[b.stage])||(DEMO_SUB[a.sub]-DEMO_SUB[b.sub])).map(x=>`
           <button type="button" data-act="set-emp" data-id="${x.id}">
             <span class="ava" style="width:32px;height:32px;font-size:11px">${initials(x.fio)}</span>
             <span><b>${esc(x.fio)}</b><small>${STAGES[x.stage].label} · ${SUBS[x.sub]?.label||''}</small></span>
